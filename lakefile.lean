@@ -48,13 +48,17 @@ def ltoLinkFlags : IO (Array String) := do
     `conformance/` sub-package, so a downstream `require lean-zip` never
     needs system zlib. -/
 package «lean-zip» where
+  requiresModuleSystem := true
   moreLeancArgs := run_io ltoFlags
   moreLinkArgs := run_io ltoLinkFlags
   testDriver := "test"
 
-require zipCommon from git "https://github.com/kim-em/lean-zip-common" @ "d52d880df5933416bc495a775d38ad17d8fcea86"
+require zipCommon from git "https://github.com/ejgallego/lean-zip-common" @ "677ee32521a6ab17df34715ff54890f0652ac224"
 
 lean_lib Zip
+
+lean_lib ZipModuleTests where
+  globs := #[.submodules `ZipModuleTests]
 
 -- ByteArray.copyWithin primitive (project-local stopgap for lean#14158);
 -- no external library, always compiled.
